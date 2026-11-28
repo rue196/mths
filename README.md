@@ -72,6 +72,8 @@ c/c++ and rust **
 
 //For compressed representations of typically large Polynomial operators like derivatives, ASCII, integrals, log, sin etc., Use Mobius logic gates.
 
+// For accurate local(no api) speech to text use; signal-processing/speech_text_recognize.py
+
 //Quantum like ALU UTF-8 bit encoding replaces previous mobius ASCII compressed representations, or in addition to mobius ASCII. 
 
 For Fast, secure, private local LLM inference use Machinelearning/Full_pipeline_neural_net_compression_local_pc.py for neural nets. 
