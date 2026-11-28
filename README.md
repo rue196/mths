@@ -53,7 +53,8 @@ Else use small K like K=1. But chip compression should always be in use to avoid
 
 - Or SAT envelope standard for pure noise.
 - **ALL LEGACY ALGORITHMS ARE PRONE TO CLASSICAL ATTACKS**
-- Advised to use large length (2K + 1) SAT envelope like in computer_systems/email_server_mobius.py with a mask or svp/cvp like system.  
+- Advised to use large length (2K + 1) SAT envelope like in computer_systems/email_server_mobius.py with a mask or svp/cvp like system.
+- To avoid crashing with large length K (several thousand) USE ; computer_systems/email_server_mobius_512.py, Higher bit addresses allow for higher K lengths.  
 
 also deterministic 'super-polynomials' aren't helpful techniques and aren't advised, Please scramble as much as possible with the least recoupable 
 
