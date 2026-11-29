@@ -49,12 +49,13 @@ Also use computer_systems/cli_512.py as a virtual machine, supports 64-bit encod
 
 Else use small K like K=1. But chip compression should always be in use to avoid buffer overflow attacks.
 
-//Encryption (?) that is lead up to the reader to decide....(Advised to use projection-suisse-encrypt.py or derivations) 
+//Encryption (?) that is lead up to the reader to decide....
 
 - Or SAT envelope standard for pure noise.
-- **ALL LEGACY ALGORITHMS ARE PRONE TO CLASSICAL ATTACKS**
+- **ALL ALGORITHMS ARE PRONE TO CLASSICAL ATTACKS**
 - Advised to use large length (2K + 1) SAT envelope like in computer_systems/email_server_mobius.py with a mask.
-- To avoid crashing with large length K (several thousand) USE ; computer_systems/email_server_mobius_512.py, Higher bit addresses allow for higher K lengths.  
+- To avoid crashing with large length K (several thousand) USE ; computer_systems/email_server_mobius_512.py, Higher bit addresses allow for higher K lengths.
+- Pack encryption with signals Like; computer_systems/OK_conv_tau_muon.py with computer_systems/SAT_tuple_quadratic.py 
 
 also deterministic 'super-polynomials' aren't helpful techniques and aren't advised, Please scramble as much as possible with the least recoupable 
 
