@@ -51,7 +51,7 @@ Also use computer_systems/cli_512.py as a virtual machine, supports 64-bit encod
 
 - Or SAT envelope standard for pure noise.
 - **ALL ALGORITHMS ARE PRONE TO CLASSICAL ATTACKS**
-- Including PQC techniques because of encrypt/shortest-distance-non-linear-graph.py being prone to classical attacks. 
+- Including PQC techniques because of **encrypt/shortest-distance-non-linear-graph.py** being prone to classical attacks, only use for establishing connections on p2p telecommunications. 
 - Advised to use large length (2K + 1) SAT envelope like in computer_systems/email_server_mobius.py with a mask.
 - To avoid crashing with large length K (several thousand) USE ; computer_systems/email_server_mobius_512.py, Higher bit addresses allow for higher K lengths.
 - Pack encryption with signals Like; computer_systems/OK_conv_tau_muon.py with computer_systems/SAT_tuple_quadratic.py 
