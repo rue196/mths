@@ -71,6 +71,13 @@ or the other versions under wave-supply "supply_chain_depth_model (1).pdf"
 
 c/c++ and rust **
 
+ Style guide Around ML/AI training
+   - Use 64 bit to 512 bit precision, as well as UGC dynamic inference.  
+   - UGC_discrete_train to train very quickly while having higher attention; Envelope ver. has lower loss and slightly higher attention.
+   - For coding Focus on smaller codebases with more deterministic math functions replacing certain coding functions.
+   - Combining exist math library features like finite-step 3d object for memory savings and what not, I'm too lazy to make HTML examples.
+   - Use hash tuple_tuple.py for further encryption on top of SAT file envelope system.   
+
 //For compressed representations of typically large Polynomial operators like derivatives, ASCII, integrals, log, sin etc., Use Mobius logic gates.
 
 // For accurate local(no api) speech to text use; signal-processing/speech_text_recognize.py
