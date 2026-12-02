@@ -83,13 +83,13 @@ c/c++ and rust **
 
 // For accurate local(no api) speech to text use; signal-processing/speech_text_recognize.py
 
-//Quantum like ALU UTF-8 bit encoding replaces previous mobius ASCII compressed representations, or in addition to mobius ASCII. 
-
-For Fast, secure, private local LLM inference use Machinelearning/Full_pipeline_neural_net_compression_local_pc.py for neural nets. 
+//Quantum like ALU UTF-8 bit encoding replaces previous mobius ASCII compressed representations, or in addition to mobius ASCII.  
 
 //For server inference use MOSB-packed frame standard.
 
 Use Q-mechanics/coupling_Q_entanglement.py, for offline geo-location without GPS[accurate to a several centimeters to several feet 3ft radius] no spoofing either.  
+
+**Due to signal_3d_sat_envelope.py low hz cannot be picked up harvest now, decrypt later schemes**
 
 **For more information on non-ionizing medical Imaging, signal processing, and what you can & can't do with electron coupling read Q-mechanics/neutral.pdf, disclaimer not; electromagnetism**
 
