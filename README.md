@@ -71,7 +71,7 @@ or the other versions under wave-supply "supply_chain_depth_model (1).pdf"
 
 c/c++ and rust **
 
- Style guide Around ML/AI training
+ **Style guide Around ML/AI training**
    - Use 64 bit to 512 bit precision, as well as UGC dynamic inference.  
    - UGC_discrete_train to train very quickly while having higher attention; Envelope ver. has lower loss and slightly higher attention.
    - For coding Focus on smaller codebases with more deterministic math functions replacing certain coding blocks of functions of larger systems; avoid bugs and save on memory with less access to potential bugs.
