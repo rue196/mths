@@ -47,8 +47,6 @@ computer_systems/O(K)_cuda_support_1.1.py **
 
 Also use computer_systems/cli_512.py as a virtual machine, supports 64-bit encoding with codec using 512-bit. 
 
-Else use small K like K=1. But chip compression should always be in use to avoid buffer overflow attacks.
-
 //Encryption (?) that is lead up to the reader to decide....
 
 - Or SAT envelope standard for pure noise.
