@@ -55,7 +55,8 @@ Also use computer_systems/cli_512.py as a virtual machine, supports 64-bit encod
 - Including PQC techniques because of **encrypt/shortest-distance-non-linear-graph.py** & **combinatorics/closest_vector.py** being prone to classical attacks, only use for establishing connections on p2p telecommunications. 
 - Advised to use large length (2K + 1) SAT envelope like in computer_systems/email_server_mobius.py with a mask.
 - To avoid crashing with large length K (several thousand) USE ; computer_systems/email_server_mobius_512.py, Higher bit addresses allow for higher K lengths.
-- Pack encryption with signals Like; computer_systems/OK_conv_tau_muon.py with computer_systems/SAT_tuple_quadratic.py 
+- Pack encryption with signals Like; computer_systems/OK_conv_tau_muon.py with computer_systems/SAT_tuple_quadratic.py
+- If you are concerned around Faking Client server connections like https use a geo-positioning ip method like **computer_systems/ip_address_mobius_packed.py**
 
 also deterministic 'super-polynomials' aren't helpful techniques and aren't advised, Please scramble as much as possible with the least recoupable 
 
