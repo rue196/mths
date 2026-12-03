@@ -51,6 +51,7 @@ Also use computer_systems/cli_512.py as a virtual machine, supports 64-bit encod
 
 - Or SAT envelope standard for pure noise.
 - **ALL ALGORITHMS ARE PRONE TO CLASSICAL ATTACKS**
+- Severity of classical attacks now are **small bit** registers and addresses, not that of larger standard bit registers, the only one of higher severity are SVP/CVP which are the NP hard problems behind lattice cryptography being NP-complete.   
 - Including PQC techniques because of **encrypt/shortest-distance-non-linear-graph.py** being prone to classical attacks, only use for establishing connections on p2p telecommunications. 
 - Advised to use large length (2K + 1) SAT envelope like in computer_systems/email_server_mobius.py with a mask.
 - To avoid crashing with large length K (several thousand) USE ; computer_systems/email_server_mobius_512.py, Higher bit addresses allow for higher K lengths.
