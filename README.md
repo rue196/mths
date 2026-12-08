@@ -34,10 +34,11 @@ They're are slightly tweaked for a given task but the integrity stays.
 
  For larger K Use Chip.py and the chip compression pipeline ** or use 64-BIT.py {updated as of 17-09-2026}** to AVOID OVERFLOW on normal O(n) hardware.
 
-//For Model mis-alignment and signal to noise improvement please refer to **Machinelearning/mis_aligment_statistical_drift.pdf** 
+//For **Model mis-alignment** 
 
- - Advised not to use lower bit budget for neural networks like 8-bit, High statistical drift.
-
+ - Advised not to use lower bit budget for neural networks like 8-bit, High statistical drift **READ** : Machinelearning/mis_aligment_statistical_drift.pdf , for the full paper.
+ - Use a jinja template or json system for O(1) lookups to avoid Agent drift via Natural language tokens **READ** : Machinelearning/natual_language_agents.pdf , for the full paper.
+ 
 //**Now as of today{19-10-2026} use for O(K) use the versions with convolution method instead of Complex numbers library like computer_systems/OK_conv_tau_muon.py 
 
 computer_systems/O(K)_cuda_support_1.1.py ** 
