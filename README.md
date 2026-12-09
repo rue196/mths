@@ -5,31 +5,22 @@ Archive, made mostly with coding assistance from deepseek.
  Mathematical objects used can differentiated by ;
  
  - M swiss knife matrix  which is a 2d graph, 3d projection
-
- where real parts are [x^-1, y^-1] are discrete while travelling 
-
+ - where real parts are [x^-1, y^-1] are discrete while travelling 
  or accounting for travelling in time [x^i,y^i] where i accounts for time, flow etc. 
-
  can be modified for any given situation, up to the given task at hand. 
-
- Converges quickly, and can be a replacement for Laplacian for Partial differential equations. 
-
+ -Converges quickly, and can be a replacement for Laplacian for Partial differential equations. 
+ 
  Full representation is M = [x^-1, y^-1][x^i,y^i] 
 
-Many different use cases, Everywhere including many examples in the repository. 
+ - Many different use cases, Everywhere including many examples in the repository. 
+ - They're are slightly tweaked for a given task but the integrity stays.
 
-They're are slightly tweaked for a given task but the integrity stays.
+ - For integrals use Alpha or a = 1/(pi-e), and for derivatives Use Dζ/dx or the finite step derivative
+   which is for a normalized finite derivative which matches Dζ/dx.
 
-- For integrals use Alpha or a = 1/(pi-e), and for derivatives Use Dζ/dx or the finite step derivative
-
- which is for a normalized finite derivative which matches Dζ/dx.
-
- O(K) or constant time is the primitive root of Alpha or (a) which can be bounded between the two, either are viable 
-
+ - O(K) or constant time is the primitive root of Alpha or (a) which can be bounded between the two, either are viable 
  for constant time K. Which negative indices correspond to the amount of floating points(which can be adjusted) 
-
  to a indices with a transcendental entry length (2k + 1) which correspond to indices -K to K which have a 0 
-
  in the transcendental entry length, to which |Ci| are the indices only keeping the real part length which are 10^6. 
 
  For larger K Use Chip.py and the chip compression pipeline ** or use 64-BIT.py {updated as of 17-09-2026}** to AVOID OVERFLOW on normal O(n) hardware.
