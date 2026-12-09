@@ -61,7 +61,11 @@ Also use computer_systems/cli_512.py as a virtual machine, supports 64-bit encod
 - Pack encryption with signals Like; computer_systems/OK_conv_tau_muon.py with computer_systems/SAT_tuple_quadratic.py
 - If you are concerned around Faking Client server connections like https use a geo-positioning ip method like **computer_systems/ip_address_mobius_packed.py**
 
-also deterministic 'super-polynomials' aren't helpful techniques and aren't advised, Please scramble as much as possible with the least recoupable 
+ Severity of Elliptic curve encryption methods 
+ - What Elliptic curves are, and their density of primes READ: Analysis/abitrary.pdf
+ - Also the Discrete log can be computed very quickly with the negative harmonic log READ: encrypt/ugc_discrete_log.py
+ 
+**also deterministic 'super-polynomials' aren't helpful techniques and aren't advised, Please scramble as much as possible with the least recoupable** 
 
 steps for that which a computer can't see, or a human. 
 
@@ -118,3 +122,5 @@ and (integral constant) [click here](https://claude.ai/share/3e4d6189-3dcd-473e-
 Unpolished economics binomial [click here](https://claude.ai/share/09d8400b-3d8d-465e-94a3-f99a2bb3c9c7) july this year
 
 rest was with deep seek, most ideas are my own. 
+
+**DISCLAIMER The creator of this repository is not affiliated Directly with any Companies, Orgs, or Institutions.**
