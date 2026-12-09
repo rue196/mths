@@ -34,10 +34,12 @@ They're are slightly tweaked for a given task but the integrity stays.
 
  For larger K Use Chip.py and the chip compression pipeline ** or use 64-BIT.py {updated as of 17-09-2026}** to AVOID OVERFLOW on normal O(n) hardware.
 
-//For **Model mis-alignment** 
+//For **Model mis-alignment** or Dilution and other helpful algorithms. 
 
  - Advised not to use lower bit budget for neural networks like 8-bit, High statistical drift **READ** : Machinelearning/mis_aligment_statistical_drift.pdf , for the full paper.
  - Use a jinja template or json system for O(1) lookups to avoid Agent drift and guardrail dilution via Natural language tokens **READ** : Machinelearning/natual_language_agents.pdf {for python source code :Machinelearning/agents_natural_language_mis_align.py  }, for the full paper.
+ - For safe attention mechanism that doesn't dilute use : Machinelearning/attention_modular_zeta.py
+ - For large amounts of data, A simple linear regression like algorithm use : Machinelearning/elliptic_curve_suisse_regression.py 
  
 //**Now as of today{19-10-2026} use for O(K) use the versions with convolution method instead of Complex numbers library like computer_systems/OK_conv_tau_muon.py 
 
