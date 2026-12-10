@@ -43,6 +43,7 @@ Also use computer_systems/cli_512.py as a virtual machine, supports 64-bit encod
 
 //Encryption (?) that is lead up to the reader to decide....
 
+- **USE VERY VERY LARGE PRIME NUMBERS OR K PREFERRABLY LENGTH(2K + 1) WHICH ARE NATURALLY PRIME NUMBERS due to i=0 (this is trivial)**
 - Or SAT envelope standard for pure noise.
 - **ALL ALGORITHMS ARE PRONE TO CLASSICAL ATTACKS**
 - Severity of classical attacks now are **small bit** registers and addresses, not that of larger standard bit registers, the only one of higher severity are SVP/CVP which are the NP hard problems behind lattice cryptography being NP-complete.   
