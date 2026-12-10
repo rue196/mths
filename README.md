@@ -100,8 +100,8 @@ Use Q-mechanics/coupling_Q_entanglement.py, for offline geo-location without GPS
 
 // Use "supply_chain_depth_model (1).pdf" For quantized business analysis, given the equation in figure 3.2.  
 
--Also account for interest rates in 'interest-rates.py' and use quick analyze and search in O(K log log K) . 
--Other specific llms used and insight to thinking and compiling my ideas.
+- Also account for interest rates in 'interest-rates.py' and use quick analyze and search in O(K log log K) . 
+- Other specific llms used and insight to thinking and compiling my ideas.
 
 //For econometric analysis use quick-analyze.py and ML.py "supply_chain_depth_model (1).pdf" for 'unplanned' economies?
 
