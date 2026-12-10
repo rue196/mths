@@ -79,7 +79,8 @@ c/c++ and rust **
    - For coding Focus on smaller codebases with more deterministic math functions replacing certain coding blocks of functions of larger systems; avoid bugs and save on memory with less access to potential bugs.
    - Combining exist math library features like finite-step 3d object for memory savings and what not, I'm too lazy to make HTML examples.
    - Use hash tuple_tuple.py for further encryption on top of SAT file envelope system.
-   - Use memory safe Signals using Muon tau convolutions; Or finite step velocity signals using the ALU.   
+   - Use memory safe Signals using Muon tau convolutions; Or finite step velocity signals using the ALU.
+   - **Unrelated tip; compartmentalize encryption breaking algorithms to your head and don't barbara streisand it either.**   
 
 //For compressed representations of typically large Polynomial operators like derivatives, ASCII, integrals, log, sin etc., Use Mobius logic gates.
 
