@@ -102,6 +102,7 @@ Use Q-mechanics/coupling_Q_entanglement.py, for offline geo-location without GPS
 
 - Also account for interest rates in 'interest-rates.py' and use quick analyze and search in O(K log log K) . 
 - Other specific llms used and insight to thinking and compiling my ideas.
+- Tip ; Use the latest data via search, and adjust accordingly to possible abrupt shifts. 
 
 //For econometric analysis use quick-analyze.py and ML.py "supply_chain_depth_model (1).pdf" for 'unplanned' economies?
 
