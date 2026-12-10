@@ -94,9 +94,9 @@ Use Q-mechanics/coupling_Q_entanglement.py, for offline geo-location without GPS
 
 **For more information on non-ionizing medical Imaging, signal processing, and what you can & can't do with electron coupling read Q-mechanics/neutral.pdf, disclaimer not; electromagnetism**
 
--While for heat management on chips use ""**mobius-sat-maxwell-handler.py**"" 
--Also use computer_systems/neurtal_anti_deplete_battery_handler.py for improved battery performance. 
--For computing screen steps on electronic devices use "screen-test-fft-finite-step.py" and "color.py"
+- While for heat management on chips use ""**mobius-sat-maxwell-handler.py**"" 
+- Also use computer_systems/neurtal_anti_deplete_battery_handler.py for improved battery performance. 
+- For computing screen steps on electronic devices use "screen-test-fft-finite-step.py" and "color.py"
 
 // Use "supply_chain_depth_model (1).pdf" For quantized business analysis, given the equation in figure 3.2.  
 
