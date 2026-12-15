@@ -25,6 +25,8 @@ Archive, made mostly with coding assistance from deepseek.
 
  For larger K Use Chip.py and the chip compression pipeline ** or use 64-BIT.py {updated as of 17-09-2026}** to AVOID OVERFLOW on normal O(n) hardware.
 
+ **Turn any semiconductor into a Quantum computer with : Q-mechanics/OK_muon_tau_Qubit.py**
+
 //For **Model mis-alignment** or Dilution and other helpful algorithms. 
 
  - Advised not to use lower bit budget for neural networks like 8-bit, High statistical drift **READ** : Machinelearning/mis_aligment_statistical_drift.pdf , for the full paper.
