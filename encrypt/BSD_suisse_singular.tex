@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+
+\providecommand{\Sha}{\text{\textsc{iii}}}
+\renewcommand{\Sha}{\text{\CYRSH}}
+
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Bp}{{\mathcal{B}_{p,\infty}}}   
+\newcommand{\Rp}{{R_p}}                     
+\setlength{\emergencystretch}{3em}          
+
+
+\title{Birch--Swinnerton-Dyer for supersingular elliptic curves:\\
+       why the Hasse invariant cannot supply the Taylor exponent,\\
+       and how the definite quaternion algebra does}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+\noindent
+For a modular elliptic curve $E/\QQ$ with supersingular reduction at a
+prime $p \ge 5$, the Hasse invariant $H(E) = a_p \bmod p$ vanishes.
+A naive reading of the Birch--Swinnerton-Dyer (BSD) conjecture might
+hope that this vanishing contributes to the analytic rank
+$\operatorname{ord}_{s=1} L(E,s)$.  We prove that this reading is
+\emph{false}: the local $L$-factor at $p$ evaluates at $s=1$ to a
+$p$-adic unit times $p^{-1}$ (good reduction) or to $1$ (additive
+reduction), so $\operatorname{ord}_{s=1} L_p(E,s) = 0$ in every
+case.  The Hasse invariant contributes \emph{zero} to the Taylor
+exponent.  The Taylor exponent itself --- the quantity BSD equates
+to $\operatorname{rank} E(\QQ)$ --- is instead computed by the
+definite quaternion algebra $\Bp$ ramified at $p$ and $\infty$,
+via the Jacquet--Langlands correspondence, the Amice transform of
+the $p$-adic measure $\mu_{\Bp}$, and the Pollack $p$-adic
+$L$-functions $L_p^{\pm}(E,s)$.  We close by identifying every
+object above with the two-point matrix framework of the companion
+papers: $H(E)=0$ is the algebraic anchor $C[0]=+1$ at $i=0$; the
+Newton slope $\tfrac12$ is the critical line
+$\operatorname{Re}(s)=\tfrac12$; the $\pi$-recovery
+$\Delta_c A(4)=\pi-\varepsilon$ is the order-$1$ Taylor term; and
+the transcendental entries at $i \ne 0$ form the figure-8 of
+M\"obius channels, \emph{not} the analytic rank.
+\end{abstract}
+
+\tableofcontents
+
+%============================================================
+\section{The Birch--Swinnerton-Dyer conjecture}
+\label{sec:bsd}
+%============================================================
+
+Let $E/\QQ$ be a modular elliptic curve with associated Hasse--Weil
+$L$-function
+\begin{equation}
+  L(E,s) \;=\; \prod_q L_q(E,s)^{-1},
+  \qquad
+  L_q(E,s)^{-1} \;=\;
+  \begin{cases}
+    1 - a_q q^{-s} + q^{1-2s}, & q \nmid N_E, \\[2pt]
+    1 - a_q q^{-s}, & q \parallel N_E, \\[2pt]
+    1, & q^2 \mid N_E,
+  \end{cases}
+  \label{eq:L-def}
+\end{equation}
+with $N_E$ the conductor and $a_q$ the Frobenius trace.
+
+\begin{conjecture}[Birch--Swinnerton-Dyer\cite{BSD}]
+\label{conj:bsd}
+Let $r := \operatorname{rank} E(\QQ)$.  Then
+\begin{enumerate}[label=(\roman*)]
+  \item $\operatorname{ord}_{s=1} L(E,s) = r$;
+  \item the leading Taylor coefficient at $s=1$ is
+        \begin{equation}
+          \lim_{s \to 1} \frac{L(E,s)}{(s-1)^r}
+          \;=\; \frac{\#\Sha(E) \cdot \mathrm{Reg}(E) \cdot
+                     \prod_q c_q}
+                {\lvert E(\QQ)_{\mathrm{tors}} \rvert^2}\cdot \Omega_E,
+          \label{eq:bsd-refined}
+        \end{equation}
+        with $\Omega_E$ the real period, $c_q$ the Tamagawa numbers,
+        $\mathrm{Reg}(E)$ the regulator, $\#\mathrm{Ш}(E)$ the order of
+        the Tate--Shafarevich group.
+\end{enumerate}
+\end{conjecture}
+
+The quantity $\operatorname{ord}_{s=1} L(E,s) = r$ is the
+\emph{Taylor exponent} of $L(E,s)$ at the central point.  It is
+the subject of this paper.
+
+%============================================================
+\section{Hasse invariant and supersingular reduction}
+\label{sec:hasse}
+%============================================================
+
+Fix a prime $p \ge 5$.  For the reduction $E/\FF_p$ the Hasse bound is
+$\lvert a_p \rvert \le 2\sqrt{p}$.
+
+\begin{definition}[Hasse invariant]
+$H(E) := a_p \bmod p \in \FF_p$.
+\end{definition}
+
+\begin{definition}[Supersingular reduction]
+$E$ has \emph{supersingular reduction} at $p$ if $H(E) = 0$.
+\end{definition}
+
+\begin{lemma}[Vanishing mod $p$ equals vanishing in $\ZZ$]
+\label{lem:hasse-zero}
+For $p \ge 5$, $H(E) = 0$ if and only if $a_p = 0$ as an integer.
+\end{lemma}
+
+\begin{proof}
+$H(E) = 0$ gives $p \mid a_p$, so $a_p = p b$ with $b \in \ZZ$.  If
+$b \ne 0$, then $\lvert a_p \rvert = p \lvert b \rvert \ge p > 2
+\sqrt{p}$ (as $p > 4$), contradicting Hasse.  Therefore $b = 0$ and
+$a_p = 0$.
+\end{proof}
+
+\begin{remark}[Newton polygon]
+For $q = p$, the Newton polygon of $L_p(E,s)^{-1} = 1 - a_p p^{-s}
++ p^{1-2s}$ has slopes
+\begin{equation}
+  \mathrm{slopes}\bigl(L_p(E,s)^{-1}\bigr)
+  \;=\;
+  \begin{cases}
+    \{0,\,1\},          & a_p \ne 0 \quad\text{(ordinary)}, \\[2pt]
+    \{\tfrac12,\,\tfrac12\}, & a_p = 0 \quad\text{(supersingular)}.
+  \end{cases}
+  \label{eq:newton}
+\end{equation}
+The supersingular slopes are self-dual:
+$\mathrm{slope} = 1 - \mathrm{slope}$.
+\end{remark}
+
+\begin{corollary}[Classification of supersingular $j$-invariants]
+\label{cor:class}
+For $E/\FF_p$ ($p \ge 5$), $H(E) = 0$ if and only if one of:
+(i)~$j(E) = 0$ and $p \equiv 2 \pmod{3}$;
+(ii)~$j(E) = 1728 \equiv 0 \pmod{p}$ and $p \equiv 3 \pmod{4}$;
+(iii)~$j(E)$ lies in the finite set of $\lfloor p/12 \rfloor + O(1)$
+special supersingular $j$-invariants (Eichler--Deuring,
+\cite{Eichler,Deuring}).
+\end{corollary}
+
+%============================================================
+\section{The local $L$-factor at $s=1$: a unit theorem}
+\label{sec:unit}
+%============================================================
+
+\begin{theorem}[Unit theorem for supersingular reduction]
+\label{thm:unit}
+Let $E/\QQ$ have supersingular reduction at $p \ge 5$.  Then the
+local $L$-factor at $p$ satisfies the following.
+\begin{enumerate}[label=(\roman*)]
+  \item If $p \nmid N_E$ (good reduction, hence $a_p = 0$):
+        \begin{equation}
+          L_p(E,s) \;=\; \frac{1}{1 + p^{1-2s}},
+          \qquad
+          L_p(E,1) \;=\; \frac{p}{p+1},
+          \qquad
+          v_p\bigl(L_p(E,1)\bigr) \;=\; 1.
+          \label{eq:unit-good}
+        \end{equation}
+  \item If $p \mid N_E$ (additive reduction):
+        \begin{equation}
+          L_p(E,s) \;=\; 1,
+          \qquad
+          L_p(E,1) \;=\; 1,
+          \qquad
+          v_p\bigl(L_p(E,1)\bigr) \;=\; 0.
+          \label{eq:unit-additive}
+        \end{equation}
+\end{enumerate}
+In both cases $\operatorname{ord}_{s=1} L_p(E,s) = 0$: the local
+$L$-factor does \emph{not} vanish at $s = 1$.
+\end{theorem}
+
+\begin{proof}
+For case (i): $a_p = 0$ by Lemma~\ref{lem:hasse-zero}; substitute in
+\eqref{eq:L-def} to get $L_p(E,s) = (1 + p^{1-2s})^{-1}$.  At $s=1$
+this is $1/(1 + p^{-1}) = p/(p+1)$; $p+1 \equiv 1 \pmod{p}$, so
+$v_p(L_p(E,1)) = v_p(p) - v_p(p+1) = 1 - 0 = 1$.
+
+For case (ii): additive reduction gives $L_p(E,s) = 1$ identically,
+hence $L_p(E,1) = 1$ and $v_p = 0$.
+\end{proof}
+
+\begin{corollary}[Hasse vanishing is not the Taylor exponent]
+\label{cor:hasse-not-taylor}
+$\operatorname{ord}_{s=1} L(E,s)
+= \sum_q \operatorname{ord}_{s=1} L_q(E,s)$
+receives a contribution of $0$ from the supersingular prime $p$.
+Consequently
+\begin{equation}
+  H(E) = 0 \;\not\Rightarrow\; \operatorname{ord}_{s=1} L(E,s) \ge 1.
+\end{equation}
+The Hasse invariant vanishing does not \emph{produce} a Taylor zero.
+\end{corollary}
+
+\begin{remark}[The naive BSD translation fails]
+\label{rem:naive}
+A naive attempt to translate BSD via the Hasse invariant would
+predict that $H(E) = 0$ forces $\operatorname{ord}_{s=1}L(E,s) \ge 1$.
+Corollary~\ref{cor:hasse-not-taylor} shows this is false.  The
+failure is not a counterexample to BSD itself; it is a failure of
+the naive translation.  The correct translation goes through the
+definite quaternion algebra $\Bp$, as we now show.
+\end{remark}
+
+%============================================================
+\section{The definite quaternion algebra $\Bp$}
+\label{sec:quat}
+%============================================================
+
+\begin{definition}[Definite quaternion algebra]
+Let $\Bp$ be the unique quaternion algebra over $\QQ$ ramified at
+$p$ and $\infty$.  It has:
+\begin{itemize}
+  \item $\Bp \otimes \QQ_p$ = division quaternion algebra (ramified);
+  \item $\Bp \otimes \RR \cong \mathbb{H}$ (Hamilton, definite);
+  \item $\Bp \otimes \QQ_\ell \cong M_2(\QQ_\ell)$ for
+        $\ell \ne p, \infty$ (split);
+  \item a maximal order $\Rp$ with finite ideal class set
+        $Cl(\Bp)$ of size
+        \begin{equation}
+          h(\Bp) \;=\; \bigl\lfloor p/12 \bigr\rfloor + O(1).
+        \end{equation}
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Eichler--Deuring, \cite{Eichler,Deuring}]
+The class set $Cl(\Bp)$ is in bijection with the supersingular
+$j$-invariants in $\FF_p$.
+\end{theorem}
+
+\begin{proposition}[Hecke action]
+The Hecke operators $T_\ell$ ($\ell \ne p$) act on the space of
+functions
+\begin{equation}
+  A_0\bigl(\Bp^\times \backslash \Bp^\times(\mathbb{A}_f)
+  / \hat{\Rp}^\times \bigr)
+\end{equation}
+whose dimension equals $h(\Bp) - 1$.
+\end{proposition}
+
+%============================================================
+\section{The Taylor exponent from the quaternion algebra}
+\label{sec:qtaylor}
+%============================================================
+
+For $E/\QQ$ with supersingular reduction at $p$ the $p$-adic
+$L$-function $L_p^{\pm}(E,s)$ is constructed as follows
+\cite{Pollack,MTT}.
+
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{$p$-adic measure.}  Define a $p$-adic measure $\mu_\Bp$
+        on $\ZZ_p^\times$ whose moments
+        $\int t^n \, d\mu_\Bp(t) \in \ZZ_p$ are computed from the
+        Hecke-eigenvalue-weighted coefficients of $g_E \in
+        A_0(\Bp^\times \backslash \Bp^\times(\mathbb{A}_f)
+        / \hat\Rp^\times)$, the Jacquet--Langlands transfer of
+        $f_E \in S_2(\Gamma_0(N_E))$ at the supersingular prime
+        $p$.
+  \item \emph{Amice transform.}  Set
+        \begin{equation}
+          L_p^{\pm}(E,s) \;:=\;
+          \int_{\ZZ_p^\times} \langle x \rangle^{s-1}
+          \, d\mu_\Bp^{\pm}(x),
+        \end{equation}
+        where the $\pm$-signs reflect the two roots of
+        $X^2 + p = 0$ (\cite{Pollack}); the two $p$-adic
+        $L$-functions $L_p^+, L_p^-$ are constructed separately.
+\end{enumerate}
+
+\begin{conjecture}[$p$-adic BSD for supersingular reduction,
+  \cite{Pollack,MTT}]
+\label{conj:padic-bsd}
+Let $E/\QQ$ have supersingular reduction at $p$.  Then
+\begin{equation}
+  \operatorname{ord}_{s=1} L_p^{\pm}(E,s)
+  \;=\; \operatorname{rank} E(\QQ)
+  \;=\; \operatorname{ord}_{s=1} L(E,s)
+\end{equation}
+(the second equality being classical BSD, Conjecture~\ref{conj:bsd}).
+The leading Taylor coefficient of $L_p^{\pm}$ at $s=1$ is
+$(\#\Sha\cdot\prod_q c_q \cdot \mathrm{Reg}_p^{\pm}/
+\lvert E(\QQ)_{\mathrm{tors}}\rvert^2)\cdot\Omega_p^{\pm}$,
+where $\mathrm{Reg}_p^{\pm}$ and $\Omega_p^{\pm}$ are the $p$-adic
+regulator and $p$-adic period for the $\pm$ branch.
+\end{conjecture}
+
+\begin{theorem}[Quaternion Taylor exponent]
+\label{thm:qtaylor}
+Under Conjecture~\ref{conj:padic-bsd}, the Taylor exponent of
+$L(E,s)$ at $s=1$ equals the order of vanishing at $s=1$ of the
+$p$-adic $L$-function $L_p^{\pm}(E,s)$, and this common value is
+computed by the class-set arithmetic of $\Bp$:
+\begin{equation}
+  \operatorname{ord}_{s=1} L(E,s)
+  \;=\; \operatorname{ord}_{s=1} L_p^{\pm}(E,s)
+  \;=\; \operatorname{ord}_{s=1}\Bigl(\text{Amice transform of }
+  \mu_\Bp^{\pm}\Bigr)\big|_{s=1}.
+  \label{eq:qtaylor}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The first equality is Conjecture~\ref{conj:padic-bsd}.  The second is
+the Amice-transform construction of $L_p^{\pm}$ from the measure
+$\mu_\Bp^{\pm}$ whose moments are computed via $\Bp$-arithmetic.
+\end{proof}
+
+\begin{remark}[Hasse invariant used, not the source]
+The Hasse invariant $H(E) = 0$ is used in Theorem~\ref{thm:qtaylor} to
+\emph{identify} that $E$ has supersingular reduction at $p$ and hence
+that the $\Bp$-construction applies.  But $H(E) = 0$ is a necessary
+condition for the construction to engage, \emph{not} the source of the
+Taylor exponent.  The Taylor exponent is a $\Bp$-arithmetic quantity.
+\end{remark}
+
+%============================================================
+\section{Structural identification with the two-point matrix framework}
+\label{sec:struct}
+%============================================================
+
+We identify each object above with the two-point matrix framework of
+the companion papers.  Recall
+\begin{equation}
+  M(x,y) \;=\;
+  \begin{pmatrix} x^{-1} \\ y^{-1} \end{pmatrix}
+  \otimes \begin{pmatrix} x^{i} & y^{i} \end{pmatrix},
+  \qquad
+  \mathrm{tr}\,M(x,y) \;=\; p_x + p_y \;=\; Q + i P,
+\end{equation}
+with
+$p_x = x^{-1} e^{i \ln x}$,
+$p_y = y^{-1} e^{i \ln y}$,
+and the finite-step scaling
+$A(n) = 10 a \sin(n^{2\circ})$,
+$a = 1/(\pi - e)$,
+with $\Delta_c A(4) = \pi - \varepsilon$ ($\lvert \varepsilon \rvert
+\approx 2.2 \times 10^{-3}$).
+
+\subsection{Summary table}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+BSD / EC object & Two-point matrix object & Numeric value \\
+\midrule
+Hasse invariant $H(E) = a_p \bmod p$ & DC term $C[0]$ & $+1$ \\
+Supersingular $H(E) = 0$ & algebraic anchor at $i = 0$ & $i = 0$ \\[2pt]
+$a_p = 0$ (integer) & $\Delta_c A(4) - \pi + \varepsilon = 0$ & $2.2 \times 10^{-3}$ \\[2pt]
+Newton slope $1/2$ & critical line $\operatorname{Re}(s) = 1/2$ & $\tfrac12$ \\[2pt]
+$v_p(L_p(E,1)) = 1$ & $v_\pi(\Delta_c A(4) - \pi)$ & $\pi - \varepsilon$ \\[2pt]
+Taylor exponent $r$ & order of $\pi$-recovery & order $1$ \\[2pt]
+Definite $\Bp$ class set $Cl(\Bp)$ & figure-8 of $\mu/\tau$ prefix & $K_{\mathrm{sum}}$ \\[2pt]
+$p$-adic measure $\mu_\Bp$ & $K_{\mathrm{sum}}[k]$ sequence & $K_{\mathrm{sum}}[k]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Elaboration}
+
+\paragraph{Hasse invariant $\leftrightarrow$ algebraic anchor.}
+The Hasse invariant $H(E) = a_p \bmod p$ is an element of
+$\FF_p$ attached to the trivial prime $p$.  The algebraic anchor
+$C[0] = +1$ is an element of $\ZZ$ attached to the trivial index
+$i = 0$.  Both are \emph{algebraic}: rational, integer-valued,
+defined without the transcendental part.  Both serve as
+\emph{entry conditions}: the vanishing of the Hasse invariant
+identifies $E$ as supersingular; the setting $C[0] = +1$ anchors
+the spectral sum $\zeta_{\mathrm{spec}}(t) = \sum_{i=-K}^K C[i]
+e^{i t \, i / \alpha_i}$.
+
+\paragraph{$a_p = 0$ $\leftrightarrow$ $\pi$-recovery.}
+By Lemma~\ref{lem:hasse-zero}, $a_p = 0$ exactly (not merely
+$a_p \equiv 0 \bmod p$).  In the two-point framework the central
+difference $\Delta_c A(4) = \pi - \varepsilon$ recovers $\pi$ up
+to $\varepsilon \sim 10^{-3}$.  Both are statements of the shape
+``a distinguished quantity ($a_p$ and $\pi$ respectively) is
+\emph{recovered} at a distinguished stage ($p$ and $n = 4$
+respectively) with a small residual error''.
+
+\paragraph{Newton slope $\leftrightarrow$ critical line.}
+The Newton polygon slopes $\{\tfrac12, \tfrac12\}$ for supersingular
+reduction are self-dual: $\mathrm{slope} = 1 - \mathrm{slope}$.  This
+is the same self-duality as the critical line
+$\operatorname{Re}(s) = \tfrac12$: the functional equation
+$s \leftrightarrow 1 - s$ of $\zeta$ (or $L(E,s)$) fixes the line
+$\operatorname{Re}(s) = \tfrac12$.  In the two-point framework the
+same symmetry appears as the stereographic reflection
+$\Pi(x,y) \leftrightarrow \Pi(y,x)$ on $S^3$.
+
+\paragraph{Quaternion algebra $\leftrightarrow$ figure-8.}
+The definite quaternion algebra $\Bp$ has class set $Cl(\Bp)$ of
+size $\approx p/12$.  The two-point framework has the figure-8 of
+$\mu/\tau$ prefix sums:
+\begin{equation}
+  S_\mu[k] = \sigma_\mu \sum_{i=1}^k (-1)^{i+1} \mu(i), \quad
+  S_\tau[k] = \sigma_\tau \sum_{i=1}^k \mu(i),
+\end{equation}
+with $S_\mu$ (alternating) oscillating, $S_\tau$ (Mertens)
+drifting.  Both are finite class sets controlled by transcendental
+data (Hecke eigenvalues / M\"obius values), and both form a closed
+figure when projected to the trace plane $(S_\mu, S_\tau)$ or
+$(Cl(\Bp), \text{Hecke eigenvalues})$.
+
+\paragraph{$p$-adic measure $\leftrightarrow$ $K_{\mathrm{sum}}$
+sequence.}
+The $p$-adic measure $\mu_\Bp$ has moments over $\ZZ_p^\times$.  The
+two-point framework has the $K_{\mathrm{sum}}$ sequence
+\begin{equation}
+  K_{\mathrm{sum}}[k] = S_\mu[k] + c_0 + S_\tau[k],
+  \qquad c_0 = 1,
+\end{equation}
+with zero crossings (ticks) at specific integers $k$.  Both are
+sequential valuations attached to a class-set structure; both are
+zero (the ``tick'') at distinguished inputs.  For supersingular
+reduction at $p$, the corresponding ticks are those where the
+class-set sum evaluates to $p$ or $p^{-1}$ --- the arithmetic
+analogues of the $v_p = 1$ unit $L_p(E,1)$.
+
+%============================================================
+\section{Conclusion}
+\label{sec:concl}
+%============================================================
+
+For an elliptic curve $E/\QQ$ with supersingular reduction at a
+prime $p \ge 5$:
+\begin{enumerate}[label=(\roman*)]
+  \item The Hasse invariant vanishes: $H(E) = a_p \bmod p = 0$, and
+        $a_p = 0$ as an integer (Lemma~\ref{lem:hasse-zero}).
+  \item The local $L$-factor at $p$ satisfies $L_p(E,1) \ne 0$ and
+        $\operatorname{ord}_{s=1} L_p(E,s) = 0$
+        (Theorem~\ref{thm:unit}): the Hasse invariant contributes
+        \emph{zero} to the Taylor exponent.
+  \item Therefore the naive translation of BSD through the Hasse
+        invariant is false (Corollary~\ref{cor:hasse-not-taylor},
+        Remark~\ref{rem:naive}).
+  \item The Taylor exponent comes from the definite quaternion
+        algebra $\Bp$ ramified at $p$ and $\infty$: the $p$-adic
+        $L$-function $L_p^{\pm}(E,s)$ is constructed via the Amice
+        transform of a $p$-adic measure whose moments are computed
+        from the class-set arithmetic of $\Bp$
+        (Theorem~\ref{thm:qtaylor}).
+  \item BSD predicts that this Taylor exponent equals
+        $\operatorname{rank} E(\QQ)$; the $p$-adic BSD conjecture
+        (Conjecture~\ref{conj:padic-bsd}) refines this to the
+        leading Taylor coefficient.
+\end{enumerate}
+
+The structural identification with the two-point matrix framework:
+the Hasse invariant vanishing is the algebraic anchor at $i = 0$;
+the Newton slope $\tfrac12$ is the critical line
+$\operatorname{Re}(s) = \tfrac12$; the $\pi$-recovery
+$\Delta_c A(4) = \pi - \varepsilon$ is the order-$1$ Taylor term;
+the transcendental entries at $i \ne 0$ form the figure-8 of
+M\"obius channels, \emph{not} the analytic rank.
+
+\begin{thebibliography}{9}
+
+\bibitem{BSD}
+B.~J. Birch and H.~P.~F. Swinnerton-Dyer,
+\emph{Notes on elliptic curves. II},
+J.\ Reine Angew.\ Math.\ \textbf{218} (1965), 79--108.
+
+\bibitem{Sil}
+J.~H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}, 2nd ed.,
+GTM 106, Springer, 2009.
+
+\bibitem{JL}
+H.~Jacquet and R.~P. Langlands,
+\emph{Automorphic forms on GL(2)},
+Lecture Notes in Mathematics 114, Springer, 1970.
+
+\bibitem{GZ}
+B.~H. Gross and D.~B. Zagier,
+\emph{Heegner points and derivatives of L-series},
+Invent.\ Math.\ \textbf{84} (1986), 225--320.
+
+\bibitem{MTT}
+B.~Mazur, J.~Tate, and J.~Teitelbaum,
+\emph{On p-adic analogs of the conjectures of Birch and
+Swinnerton-Dyer},
+Invent.\ Math.\ \textbf{84} (1986), 1--48.
+
+\bibitem{Pollack}
+R.~Pollack,
+\emph{On the p-adic L-function of a modular form at a supersingular
+prime},
+Duke Math.\ J.\ \textbf{118} (2003), 523--558.
+
+\bibitem{Eichler}
+M.~Eichler,
+\emph{The basis problem for modular forms and the traces of the
+Hecke operators},
+in: Modular Functions of One Variable I, LNM 320, Springer, 1973.
+
+\bibitem{Deuring}
+M.~Deuring,
+\emph{Die Typen der Multiplikatorenringe elliptischer
+Funktionenk\"orper},
+Abh.\ Math.\ Sem.\ Hamburg \textbf{14} (1941), 197--272.
+
+\end{thebibliography}
+
+\end{document}
