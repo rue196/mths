@@ -56,17 +56,9 @@ from ugc_discrete_log import (
     ALPHA,
 )
 
-
-# ---- O(K)_conv_tau_muon.py  (filename contains parens) ----
-def _load(name: str, path: str):
-    spec = importlib.util.spec_from_file_location(name, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-_ok = _load("ok_clock", "O(K)_conv_tau_muon.py")
-OKRealClock = _ok.OKRealClock
+from OK_conv_tau_muon import (
+    OKRealClock
+)
 
 
 # ============================================================
