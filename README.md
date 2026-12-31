@@ -25,7 +25,7 @@ Archive, made mostly with coding assistance from deepseek.
 
  For larger K Use Chip.py and the chip compression pipeline ** or use 64-BIT.py {updated as of 17-09-2026}** to AVOID OVERFLOW on normal O(n) hardware.
 
- **Turn any semiconductor into a Quantum computer with : Q-mechanics/OK_muon_tau_Qubit.py**
+ **Turn O(K) into a Quantum superposition Via 1d encoding with : Q-mechanics/OK_linear_interpolation_bloch.py**
 
 //For **Model mis-alignment** or Dilution and other helpful algorithms. 
 
