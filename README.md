@@ -26,6 +26,10 @@ Archive, made mostly with coding assistance from deepseek.
  For larger K Use Chip.py and the chip compression pipeline ** or use 64-BIT.py {updated as of 17-09-2026}** to AVOID OVERFLOW on normal O(n) hardware.
 
  **Turn O(K) into a Quantum superposition Via 1d encoding with : Q-mechanics/OK_linear_interpolation_bloch.py**
+  - For certain tasks is faster than O(K) alone
+  - Like search and retrieving Large and small Data sets via ; Q-mechanics/Quantum_computing_systems/ugc_search_memory.py
+  - Updated legacy encoders like UTF-8 ALU via; Q-mechanics/Quantum_computing_systems/UTF_8_bloch.py
+  - Probability and statistical based Fields and programs benefit the most when combined with Classical methods like; econ/quantum_quadratic_port.py.
 
 //For **Model mis-alignment** or Dilution and other helpful algorithms. 
 
